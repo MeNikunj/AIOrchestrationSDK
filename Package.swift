@@ -1,33 +1,29 @@
-// swift-tools-version: 6.2
-// The swift-tools-version declares the minimum version of Swift required to build this package.
-
+// swift-tools-version: 5.9
 import PackageDescription
 
 let package = Package(
-    name: "AIOrchestrationSDK",
-    platforms: [
-        .iOS(.v18)
+    name: "AIOrchestratorSDK",
+    platforms:,
+    products:),
+        // The plugin executable available to the host app
+       .plugin(name: "AIOrchestratorScanner", targets:)
     ],
-    products: [
-        .library(
-            name: "AIOrchestrationSDK",
-            targets: ["AIOrchestrationSDK"]),
-    ],
-    dependencies: [
-        // Add dependencies here if needed
-    ],
-    targets: [
-        .target(
-            name: "AIOrchestrationSDK",
-            dependencies: [],
-            path: "Sources/AIOrchestrationSDK",
-            linkerSettings: [
-                .linkedFramework("UIKit"),
-                .linkedFramework("Foundation")
-            ]
+    dependencies:,
+    targets:
         ),
-        .testTarget(
-            name: "AIOrchestrationSDK",
-            dependencies: ["AIOrchestrationSDK"]),
+        // 2. The Scanner Plugin (Glue between SPM and the Tool)
+       .plugin(
+            name: "AIOrchestratorScanner",
+            capability:.command(
+                intent:.custom(verb: "scan-ui", description: "Scans project for UI elements and generates AI metadata"),
+                permissions:
+            ),
+            dependencies:
+        ),
+        // 3. The Executable Tool (Does the actual scanning)
+       .executableTarget(
+            name: "AIOrchestratorTool",
+            dependencies:
+        )
     ]
 )
