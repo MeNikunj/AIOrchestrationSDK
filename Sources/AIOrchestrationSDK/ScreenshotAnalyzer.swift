@@ -5,6 +5,7 @@
 //  Created by Nikunj Mewada on 26/01/26.
 //
 
+#if canImport(UIKit)
 import UIKit
 
 public class ScreenshotAnalyzer {
@@ -109,3 +110,24 @@ public extension UIViewController {
         ScreenshotAnalyzer.shared.captureOnNavigation(type: .pop, viewController: self)
     }
 }
+#else
+// Screenshot analysis is only available on platforms that support UIKit.
+public class ScreenshotAnalyzer {
+    public static let shared = ScreenshotAnalyzer()
+    private init() {}
+
+    public func enable() {
+        print("[ScreenshotAnalyzer] ℹ️ Screenshot analysis is not available on this platform")
+    }
+
+    public func disable() {}
+
+    public enum NavigationType: String {
+        case push = "Push"
+        case pop = "Pop"
+        case present = "Present"
+        case dismiss = "Dismiss"
+        case back = "Back"
+    }
+}
+#endif

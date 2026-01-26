@@ -6,6 +6,7 @@
 //
 
 import Foundation
+import AIOrchestratorSDK
 
 // AIScanner - Scanner Target Entry Point
 

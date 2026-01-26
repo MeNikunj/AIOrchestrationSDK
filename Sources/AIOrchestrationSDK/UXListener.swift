@@ -6,6 +6,8 @@
 //
 
 
+#if canImport(UIKit)
+import UIKit
 import SwiftUI
 
 public class UXListener {
@@ -235,3 +237,25 @@ extension String {
         return String(repeating: left, count: right)
     }
 }
+#else
+// UX monitoring relies on UIKit types (UIView/UIEvent/etc). Provide a lightweight
+// implementation for non-UIKit platforms so the package can be built for macOS CLIs.
+public class UXListener {
+    public static let shared = UXListener()
+    private init() {}
+
+    public func trackNavigation(type: String, from: String, to: String) {
+        // No-op on non-UIKit platforms
+        print("[UXListener] ℹ️ Navigation tracking is not available on this platform")
+        _ = (type, from, to)
+    }
+
+    public func startMonitoringUIFreeze() {
+        // No-op on non-UIKit platforms
+    }
+
+    public func stopMonitoringUIFreeze() {
+        // No-op on non-UIKit platforms
+    }
+}
+#endif

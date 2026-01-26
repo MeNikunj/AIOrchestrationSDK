@@ -4,8 +4,7 @@ import PackageDescription
 let package = Package(
     name: "AIOrchestratorSDK",
     platforms: [
-        .iOS(.v15),
-        .macOS(.v12)
+        .iOS(.v15)
     ],
     products: [
         .library(
@@ -18,9 +17,13 @@ let package = Package(
     targets: [
         .target(
             name: "AIOrchestratorSDK",
-            dependencies: []),
+            dependencies: [],
+            path: "Sources/AIOrchestrationSDK"
+        ),
         .executableTarget(
             name: "AIScanner",
-            dependencies: ["AIOrchestratorSDK"])
+            dependencies: ["AIOrchestratorSDK"],
+            path: "Sources/AIScanner"
+        )
     ]
 )
