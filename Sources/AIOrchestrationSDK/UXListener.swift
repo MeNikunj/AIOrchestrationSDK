@@ -218,7 +218,7 @@ public class UXListener {
     private func extractViewInfo(_ view: UIView) -> [String: Any] {
         var info: [String: Any] = [
             "class": String(describing: type(of: view)),
-            "frame": NSStringFromCGRect(view.frame)
+            "frame": NSCoder.string(for: view.frame)
         ]
         
         if let button = view as? UIButton {
