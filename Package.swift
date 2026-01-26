@@ -3,27 +3,24 @@ import PackageDescription
 
 let package = Package(
     name: "AIOrchestratorSDK",
-    platforms:,
-    products:),
-        // The plugin executable available to the host app
-       .plugin(name: "AIOrchestratorScanner", targets:)
+    platforms: [
+        .iOS(.v15),
+        .macOS(.v12)
     ],
-    dependencies:,
-    targets:
-        ),
-        // 2. The Scanner Plugin (Glue between SPM and the Tool)
-       .plugin(
-            name: "AIOrchestratorScanner",
-            capability:.command(
-                intent:.custom(verb: "scan-ui", description: "Scans project for UI elements and generates AI metadata"),
-                permissions:
-            ),
-            dependencies:
-        ),
-        // 3. The Executable Tool (Does the actual scanning)
-       .executableTarget(
-            name: "AIOrchestratorTool",
-            dependencies:
-        )
+    products: [
+        .library(
+            name: "AIOrchestratorSDK",
+            targets: ["AIOrchestratorSDK"]),
+        .executable(
+            name: "AIScanner",
+            targets: ["AIScanner"])
+    ],
+    targets: [
+        .target(
+            name: "AIOrchestratorSDK",
+            dependencies: []),
+        .executableTarget(
+            name: "AIScanner",
+            dependencies: ["AIOrchestratorSDK"])
     ]
 )
