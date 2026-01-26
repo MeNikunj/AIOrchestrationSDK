@@ -33,6 +33,10 @@ public class AIOrchestrator {
         // Start UX Monitoring
         UXListener.shared.startMonitoringUIFreeze()
 
+        SwiftUIGestureInterceptor.shared.startMonitoring()
+        SwiftUINavigationTracker.shared.startMonitoring()
+        SwiftUIFreezeDetector.shared.startMonitoring()
+
         #if canImport(UIKit)
         // Setup Screenshot Analysis
         if enableScreenshotAnalysis {
